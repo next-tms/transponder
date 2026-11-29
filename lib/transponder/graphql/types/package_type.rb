@@ -2,7 +2,7 @@ module Transponder
   module GraphQL
     module Types
       class PackageType < BaseObject
-        field :packaging, PackagingType, null: false
+        field :packaging, PackagingCategory, null: false
         field :quantity, Integer, null: false
 
         field :height, LengthType, null: false

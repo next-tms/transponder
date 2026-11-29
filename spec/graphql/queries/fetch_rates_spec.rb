@@ -49,6 +49,13 @@ RSpec.describe(Transponder::GraphQL::Queries::FetchRates) do
     stub_const("#{described_class}::DEADLINE", 0.1.seconds)
   end
 
+  context 'when a package has a packaging that FreightKit cannot rate' do
+    let(:package) { super().merge(packaging: 'container_20ft') }
+    let(:rates) { ->(_shipment) { Struct.new(:error, :rates).new(nil, []) } }
+
+    it { expect(error['message']).to(eq('container_20ft packaging cannot be rated')) }
+  end
+
   context 'when the carrier does not return rates before the deadline' do
     let(:rates) { ->(_shipment) { sleep(5) } }
 

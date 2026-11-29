@@ -9,10 +9,14 @@ module Transponder
         argument :freight_class, Types::FreightClassType, required: false
         argument :hazardous, ::GraphQL::Types::Boolean, required: true
         argument :nmfc, String, required: false
-        argument :packaging, Types::PackagingType, required: true
+        argument :packaging, Types::PackagingCategory, required: true
         argument :weight, WeightInputType, required: true
 
         def prepare
+          if PackagingCategory::FREIGHT_KIT_VALUES.exclude?(packaging)
+            raise ::GraphQL::ExecutionError, "#{packaging} packaging cannot be rated"
+          end
+
           options = {}.tap do |builder|
             builder[:declared_freight_class] = declared_freight_class if declared_freight_class.present?
             builder[:description] = description if description.present?
