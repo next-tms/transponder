@@ -3,10 +3,14 @@ require 'freight_kit'
 module Transponder
   module GraphQL
     module Types
-      class PackagingType < BaseEnum
-        description "See https://github.com/next-tms/freight_kit/blob/v#{FreightKit::VERSION}/lib/freight_kit/packaging.rb"
+      class PackagingType < BaseObject
+        field :code, Types::PackagingCategory, null: false
+        field :pallet, Boolean, null: false, description: 'Whether the packaging takes a pallet position.'
 
-        FreightKit::Packaging::VALID_TYPES.uniq.sort.map { |packaging| value packaging }
+        # @note `object` is a `PackagingCategory` value, such as "pallet" or "container_20ft".
+        def code = object
+
+        def pallet = FreightKit::Packaging::PALLET_TYPES.include?(object.to_sym)
       end
     end
   end
