@@ -8,29 +8,9 @@ module Transponder
         field :request, ::GraphQL::Types::JSON, null: false
         field :response, ::GraphQL::Types::JSON, null: false
 
-        def labels
-          return [] if object.labels.blank?
-
-          object.labels.map { |label| { content_type: label_content_type(label), data_base64: label_data_base64(label) } }
-        end
-
+        def labels = object.labels.to_a.map { |label| FileType.from(label) }
         def request = HostCredentials.redact(object.request)
         def response = HostCredentials.redact(object.response)
-
-        private
-
-        def label_content_type(label)
-          return unless label.content_type.presence || label.data
-
-          label.content_type.presence || MimeMagic.by_magic(label.data)
-        end
-
-        def label_data_base64(label)
-          return unless label.data
-
-          # Handle non UTF-8 string responses from Document Response
-          Base64.strict_encode64(label.data)
-        end
       end
     end
   end
