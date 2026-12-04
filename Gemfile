@@ -1,7 +1,7 @@
 source 'https://rubygems.org'
 
 gem 'hanami', '~> 2.3.2'
-gem 'hanami-controller', '~> 2.3.2'
+gem 'hanami-controller', '~> 2.3.3'
 gem 'hanami-router', '~> 3.0.0'
 gem 'hanami-validations', '~> 2.3.0'
 

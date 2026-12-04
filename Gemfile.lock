@@ -189,7 +189,7 @@ GEM
       rackup
       rake (~> 13.0)
       zeitwerk (~> 2.6)
-    hanami-controller (2.3.2)
+    hanami-controller (2.3.3)
       dry-configurable (~> 1.0, < 2)
       dry-core (~> 1.0)
       hanami-utils (~> 2.3.0)
@@ -456,7 +456,7 @@ DEPENDENCIES
   graphql (~> 2.6)
   guard-puma (~> 0.8)
   hanami (~> 2.3.2)
-  hanami-controller (~> 2.3.2)
+  hanami-controller (~> 2.3.3)
   hanami-reloader (~> 3.0.0)
   hanami-router (~> 3.0.0)
   hanami-rspec (~> 3.0.0)
