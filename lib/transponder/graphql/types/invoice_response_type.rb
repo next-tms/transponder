@@ -9,7 +9,6 @@ module Transponder
         field :total, MoneyType, null: true
 
         def balance = money(object.balance_cents)
-        def document = (super if object.data)
         def lines = object.lines.to_a.map { |line| { currency: object.currency, line: } }
         def total = money(object.total_cents)
 
