@@ -10,8 +10,7 @@ module Transponder
           ::FreightKit::InvalidCredentialsError => { code: 'INVALID_CREDENTIALS_ERROR' },
           ::FreightKit::ResponseError => { code: 'API_ERROR' },
           ::HTTPX::Error => { code: 'API_ERROR' },
-          ::NotImplementedError => { code: 'NOT_IMPLEMENTED_ERROR' },
-          Types::CarrierInputType::CarrierNotFoundError => { code: 'CARRIER_NOT_KNOWN_ERROR' }
+          ::NotImplementedError => { code: 'NOT_IMPLEMENTED_ERROR' }
         }.freeze
 
         type ::Transponder::GraphQL::Types::InvoiceResponseType, null: true

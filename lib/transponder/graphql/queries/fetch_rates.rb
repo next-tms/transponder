@@ -23,8 +23,7 @@ module Transponder
           ::FreightKit::UnserviceableAccessorialsError => { code: 'NOT_SERVICEABLE_ERROR' },
           ::FreightKit::UnserviceableError => { code: 'NOT_SERVICEABLE_ERROR' },
           ::HTTPX::Error => { code: 'API_ERROR' },
-          ::NotImplementedError => { code: 'NOT_IMPLEMENTED_ERROR' },
-          Types::CarrierInputType::CarrierNotFoundError => { code: 'CARRIER_NOT_KNOWN_ERROR' }
+          ::NotImplementedError => { code: 'NOT_IMPLEMENTED_ERROR' }
         }.freeze
 
         type ::Transponder::GraphQL::Types::RateResponseType, null: true
