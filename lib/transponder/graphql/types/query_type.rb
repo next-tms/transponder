@@ -15,9 +15,12 @@ module Transponder
         field :fetch_invoice, resolver: ::Transponder::GraphQL::Queries::FetchInvoice
         field :fetch_packaging, resolver: ::Transponder::GraphQL::Queries::FetchPackaging
         field :fetch_packagings, resolver: ::Transponder::GraphQL::Queries::FetchPackagings
-        field :fetch_pro, resolver: ::Transponder::GraphQL::Queries::FetchPro
+        field :fetch_pro,
+              resolver: ::Transponder::GraphQL::Queries::FetchPro,
+              deprecation_reason: 'Use `findShipment` with `references: { pickupNumber: [...] }`.'
         field :fetch_rates, resolver: ::Transponder::GraphQL::Queries::FetchRates
         field :fetch_tracking, resolver: ::Transponder::GraphQL::Queries::FetchTracking
+        field :find_shipment, resolver: ::Transponder::GraphQL::Queries::FindShipment
       end
     end
   end
