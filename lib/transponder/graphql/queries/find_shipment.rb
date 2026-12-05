@@ -3,7 +3,6 @@ require 'freight_kit'
 module Transponder
   module GraphQL
     module Queries
-      # Finds the carrier's shipment, and so its PRO, by our references. `FetchPro` finds it by pickup number instead.
       class FindShipment < ::GraphQL::Schema::Resolver
         include CarrierErrors
 
