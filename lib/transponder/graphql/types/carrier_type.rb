@@ -11,6 +11,7 @@ module Transponder
         field :create_pickup_implemented, Boolean, null: false, method: :create_pickup_implemented?
         field :find_rates_implemented, Boolean, null: false, method: :find_rates_implemented?
         field :find_rates_with_declared_value, Boolean, null: false, method: :find_rates_with_declared_value?
+        field :find_shipment_implemented, Boolean, null: false, method: :find_shipment_implemented?
         field :headquarters, CarrierAddressType, null: true
         field :id, ID, null: false
         field :lanes, [LaneType], null: false
