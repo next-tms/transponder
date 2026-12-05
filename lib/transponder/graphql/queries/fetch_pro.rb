@@ -11,8 +11,7 @@ module Transponder
           ::FreightKit::ResponseError => { code: 'API_ERROR' },
           ::FreightKit::ShipmentNotFoundError => { code: 'NOT_FOUND' },
           ::HTTPX::Error => { code: 'API_ERROR' },
-          ::NotImplementedError => { code: 'NOT_IMPLEMENTED_ERROR' },
-          Types::CarrierInputType::CarrierNotFoundError => { code: 'CARRIER_NOT_KNOWN_ERROR' }
+          ::NotImplementedError => { code: 'NOT_IMPLEMENTED_ERROR' }
         }.freeze
 
         type String, null: true
