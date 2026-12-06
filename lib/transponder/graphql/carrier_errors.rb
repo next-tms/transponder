@@ -9,7 +9,11 @@ module Transponder
       # @param [Exception] error
       def raise_error(error)
         code = self.class::EXCEPTIONS.find { |klass, _options| error.is_a?(klass) }.last[:code]
-        message = HostCredentials.redact(error.message) if error.message != error.class.to_s
+        message = if error.message == error.class.to_s
+                    error.class.name.demodulize.delete_suffix('Error').underscore.humanize
+                  else
+                    HostCredentials.redact(error.message)
+                  end
 
         context.add_error(::GraphQL::ExecutionError.new(message, extensions: { code: }))
       end
