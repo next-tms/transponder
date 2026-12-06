@@ -118,6 +118,12 @@ RSpec.describe(Transponder::GraphQL::Queries::FindShipment) do
     it { expect(data).to(eq('candidates' => [{ 'trackingNumber' => '5056493' }] * 2, 'result' => nil)) }
   end
 
+  context 'when the response has an error without a message' do
+    let(:search) { -> { FreightKit::SearchResponse.new(candidates: [], error: FreightKit::ShipmentNotFoundError.new) } }
+
+    it { expect(error).to(include('extensions' => { 'code' => 'NOT_FOUND' }, 'message' => 'Shipment not found')) }
+  end
+
   context 'when the carrier raises an unknown error' do
     let(:raised) { RuntimeError.new('Bug') }
 
