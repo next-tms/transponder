@@ -51,7 +51,7 @@ RSpec.describe(Transponder::GraphQL::Queries::FetchDocument) do
 
     it do
       expect(error).to(include('extensions' => { 'code' => 'TIMEOUT_ERROR' },
-                               'message' => 'Carrier did not return the document within 0.1 seconds'))
+                               'message' => 'Carrier did not return the document within two minutes'))
     end
 
     it { expect(result.dig('data', 'fetchDocument')).to(be_nil) }

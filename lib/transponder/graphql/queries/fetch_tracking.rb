@@ -22,7 +22,7 @@ module Transponder
         argument :tracking_number, String, required: true
 
         def resolve(carrier:, tracking_number:)
-          with_deadline("Carrier did not return tracking within #{DEADLINE.inspect}") { carrier.find_tracking_info(tracking_number) }
+          with_deadline("Carrier did not return tracking within #{DEADLINE_IN_WORDS}") { carrier.find_tracking_info(tracking_number) }
         rescue *EXCEPTIONS.keys => e
           raise_error(e)
         end

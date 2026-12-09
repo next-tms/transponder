@@ -65,7 +65,7 @@ RSpec.describe(Transponder::GraphQL::Mutations::CreatePickup) do
 
     it do
       expect(error['message']).to(
-        eq('Carrier did not confirm the pickup within 0.1 seconds. Check with the carrier before dispatching again.')
+        eq('Carrier did not confirm the pickup within two minutes. Check with the carrier before dispatching again.')
       )
     end
   end

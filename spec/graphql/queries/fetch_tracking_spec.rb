@@ -69,7 +69,7 @@ RSpec.describe(Transponder::GraphQL::Queries::FetchTracking) do
 
     it do
       expect(error).to(include('extensions' => { 'code' => 'TIMEOUT_ERROR' },
-                               'message' => 'Carrier did not return tracking within 0.1 seconds'))
+                               'message' => 'Carrier did not return tracking within two minutes'))
     end
 
     it { expect(result.dig('data', 'fetchTracking')).to(be_nil) }

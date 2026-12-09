@@ -137,7 +137,7 @@ RSpec.describe(Transponder::GraphQL::Queries::FindShipment) do
 
     it do
       expect(error).to(include('extensions' => { 'code' => 'TIMEOUT_ERROR' },
-                               'message' => 'Carrier did not return a shipment search within 0.1 seconds'))
+                               'message' => 'Carrier did not return a shipment search within two minutes'))
     end
 
     it { expect(result.dig('data', 'findShipment')).to(be_nil) }

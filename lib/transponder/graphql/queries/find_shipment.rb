@@ -33,7 +33,7 @@ module Transponder
         # `FreightKit::Carrier#find_shipment` returns its errors in the response. An ambiguous search keeps its
         # `candidates` beside the error, and any other error leaves no data.
         def resolve(carrier:, **)
-          response = with_deadline("Carrier did not return a shipment search within #{DEADLINE.inspect}") { carrier.find_shipment(**) }
+          response = with_deadline("Carrier did not return a shipment search within #{DEADLINE_IN_WORDS}") { carrier.find_shipment(**) }
           return response unless response.error
 
           raise_error(response.error)

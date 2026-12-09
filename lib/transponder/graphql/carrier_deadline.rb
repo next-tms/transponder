@@ -11,6 +11,7 @@ module Transponder
       # Above FreightKit's 65 s `total_request_timeout`, so FreightKit reports a slow carrier first. Below the TMS's
       # 150 s `total_request_timeout`, so the TMS gets this error instead of its own timeout.
       DEADLINE = 2.minutes
+      DEADLINE_IN_WORDS = 'two minutes'.freeze
 
       private
 

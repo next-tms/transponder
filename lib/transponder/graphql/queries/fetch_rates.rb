@@ -23,7 +23,7 @@ module Transponder
         argument :shipment, Types::ShipmentInputType, required: true
 
         def resolve(carrier:, shipment:)
-          result = with_deadline("Carrier did not return rates within #{DEADLINE.inspect}") { carrier.find_rates(shipment:) }
+          result = with_deadline("Carrier did not return rates within #{DEADLINE_IN_WORDS}") { carrier.find_rates(shipment:) }
           return result if result.error.blank?
 
           raise result.error

@@ -41,7 +41,7 @@ module Transponder
           service: nil
         )
           # The carrier may book the pickup after the deadline, so the message says the result is unknown.
-          message = "Carrier did not confirm the pickup within #{DEADLINE.inspect}. Check with the carrier before dispatching again."
+          message = "Carrier did not confirm the pickup within #{DEADLINE_IN_WORDS}. Check with the carrier before dispatching again."
           result = with_deadline(message) do
             carrier.create_pickup(delivery_from:, delivery_to:, dispatcher:, pickup_from:, pickup_to:, scac:, service:, shipment:)
           end
