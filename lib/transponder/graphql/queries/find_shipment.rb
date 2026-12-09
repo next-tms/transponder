@@ -2,11 +2,13 @@ module Transponder
   module GraphQL
     module Queries
       class FindShipment < ::GraphQL::Schema::Resolver
+        include CarrierDeadline
         include CarrierErrors
 
         description 'Finds the one shipment at the carrier that matches our references, locations, dates and weight'
 
         EXCEPTIONS = {
+          DeadlineExceededError => { code: 'TIMEOUT_ERROR' },
           ::FreightKit::AmbiguousShipmentError => { code: 'AMBIGUOUS_SHIPMENT' },
           ::FreightKit::ExpiredCredentialsError => { code: 'INVALID_CREDENTIALS_ERROR' },
           ::FreightKit::HTTPError => { code: 'API_ERROR' },
@@ -31,7 +33,7 @@ module Transponder
         # `FreightKit::Carrier#find_shipment` returns its errors in the response. An ambiguous search keeps its
         # `candidates` beside the error, and any other error leaves no data.
         def resolve(carrier:, **)
-          response = carrier.find_shipment(**)
+          response = with_deadline("Carrier did not return a shipment search within #{DEADLINE_IN_WORDS}") { carrier.find_shipment(**) }
           return response unless response.error
 
           raise_error(response.error)

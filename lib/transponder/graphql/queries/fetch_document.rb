@@ -2,9 +2,11 @@ module Transponder
   module GraphQL
     module Queries
       class FetchDocument < ::GraphQL::Schema::Resolver
+        include CarrierDeadline
         include CarrierErrors
 
         EXCEPTIONS = {
+          DeadlineExceededError => { code: 'TIMEOUT_ERROR' },
           ::FreightKit::DocumentNotFoundError => { code: 'NOT_FOUND' },
           ::FreightKit::ExpiredCredentialsError => { code: 'INVALID_CREDENTIALS_ERROR' },
           ::FreightKit::HTTPError => { code: 'API_ERROR' },
@@ -21,7 +23,12 @@ module Transponder
         argument :tracking_number, String, required: true
 
         def resolve(carrier:, document_type:, tracking_number:)
-          carrier.public_send(document_type, tracking_number)
+          with_deadline("Carrier did not return the document within #{DEADLINE_IN_WORDS}") do
+            case document_type
+            in :pod then carrier.pod(tracking_number)
+            in :scanned_bol then carrier.scanned_bol(tracking_number)
+            end
+          end
         rescue *EXCEPTIONS.keys => e
           raise_error(e)
         end

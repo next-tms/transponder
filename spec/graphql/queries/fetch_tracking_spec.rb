@@ -62,6 +62,19 @@ RSpec.describe(Transponder::GraphQL::Queries::FetchTracking) do
     end
   end
 
+  context 'when the carrier does not answer before the deadline' do
+    let(:tracking) { -> { sleep(5) } }
+
+    before { stub_const('Transponder::GraphQL::CarrierDeadline::DEADLINE', 0.1.seconds) }
+
+    it do
+      expect(error).to(include('extensions' => { 'code' => 'TIMEOUT_ERROR' },
+                               'message' => 'Carrier did not return tracking within two minutes'))
+    end
+
+    it { expect(result.dig('data', 'fetchTracking')).to(be_nil) }
+  end
+
   context 'when the carrier error message contains a host credential' do
     let(:raised) { HTTPX::ConnectionError.new('Connection refused by http://user:host-secret@proxy.example.com') }
 

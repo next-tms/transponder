@@ -46,7 +46,7 @@ RSpec.describe(Transponder::GraphQL::Queries::FetchRates) do
 
   before do
     allow(FreightKit::Carriers).to(receive(:all).and_return([carrier_class]))
-    stub_const("#{described_class}::DEADLINE", 0.1.seconds)
+    stub_const('Transponder::GraphQL::CarrierDeadline::DEADLINE', 0.1.seconds)
   end
 
   context 'when a package has a packaging that FreightKit cannot rate' do
@@ -60,7 +60,7 @@ RSpec.describe(Transponder::GraphQL::Queries::FetchRates) do
     let(:rates) { ->(_shipment) { sleep(5) } }
 
     it { expect(error).to(include('extensions' => { 'code' => 'TIMEOUT_ERROR' })) }
-    it { expect(error['message']).to(eq('Carrier did not return rates within 0.1 seconds')) }
+    it { expect(error['message']).to(eq('Carrier did not return rates within two minutes')) }
     it { expect(result.dig('data', 'fetchRates')).to(be_nil) }
 
     it 'frees the thread before the carrier finishes' do

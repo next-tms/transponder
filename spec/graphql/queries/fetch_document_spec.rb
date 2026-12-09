@@ -5,10 +5,11 @@ RSpec.describe(Transponder::GraphQL::Queries::FetchDocument) do
     Class.new do
       define_singleton_method(:scac) { 'TEST' }
       define_method(:initialize) { |*, **| nil }
-      define_method(:pod) { |_tracking_number| response }
+      define_method(:pod) { |_tracking_number| response.call }
     end
   end
   let(:document) { result.dig('data', 'fetchDocument', 'document') }
+  let(:error) { result['errors']&.first }
   let(:query) do
     <<~GRAPHQL
       query($carrier: CarrierInput!) {
@@ -18,7 +19,11 @@ RSpec.describe(Transponder::GraphQL::Queries::FetchDocument) do
       }
     GRAPHQL
   end
-  let(:response) { FreightKit::DocumentResponse.new(parts:) }
+  let(:response) do
+    parts = self.parts
+
+    -> { FreightKit::DocumentResponse.new(parts:) }
+  end
   let(:result) { Transponder::GraphQL::TransponderSchema.execute(query, variables:) }
   let(:variables) do
     {
@@ -38,6 +43,19 @@ RSpec.describe(Transponder::GraphQL::Queries::FetchDocument) do
   end
 
   before { allow(FreightKit::Carriers).to(receive(:all).and_return([carrier_class])) }
+
+  context 'when the carrier does not answer before the deadline' do
+    let(:response) { -> { sleep(5) } }
+
+    before { stub_const('Transponder::GraphQL::CarrierDeadline::DEADLINE', 0.1.seconds) }
+
+    it do
+      expect(error).to(include('extensions' => { 'code' => 'TIMEOUT_ERROR' },
+                               'message' => 'Carrier did not return the document within two minutes'))
+    end
+
+    it { expect(result.dig('data', 'fetchDocument')).to(be_nil) }
+  end
 
   context 'when the document has no parts' do
     let(:parts) { [] }
