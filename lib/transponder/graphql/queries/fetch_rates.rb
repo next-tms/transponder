@@ -1,5 +1,4 @@
 require 'active_support/core_ext/integer/time'
-require 'freight_kit'
 require 'timeout'
 
 module Transponder

@@ -1,5 +1,3 @@
-require 'freight_kit'
-
 module Transponder
   module GraphQL
     module Types
