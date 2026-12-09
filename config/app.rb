@@ -1,3 +1,4 @@
+require 'freight_kit'
 require 'hanami'
 require 'sentry-ruby'
 

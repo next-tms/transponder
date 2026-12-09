@@ -1,5 +1,4 @@
 require 'active_utils'
-require 'freight_kit'
 
 module Transponder
   module GraphQL
