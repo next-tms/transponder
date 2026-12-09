@@ -412,6 +412,10 @@ GEM
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
       websocket (~> 1.0)
+    sentry-ruby (7.3.0)
+      bigdecimal
+      concurrent-ruby (~> 1.0, >= 1.0.2)
+      logger
     shellany (0.0.1)
     stringio (3.2.0)
     thor (1.5.0)
@@ -463,6 +467,7 @@ DEPENDENCIES
   rack-test
   rake
   rubocop-next (~> 1.0.11)
+  sentry-ruby (~> 7.3)
 
 BUNDLED WITH
   4.0.18

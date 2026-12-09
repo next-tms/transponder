@@ -1,4 +1,5 @@
 require 'hanami'
+require 'sentry-ruby'
 
 module Transponder
   class App < Hanami::App
@@ -10,5 +11,6 @@ module Transponder
     end
 
     config.middleware.use(:body_parser, :json)
+    config.middleware.use(Sentry::Rack::CaptureExceptions)
   end
 end
