@@ -2,9 +2,11 @@ module Transponder
   module GraphQL
     module Mutations
       class CreatePickup < ::GraphQL::Schema::Resolver
+        include CarrierDeadline
         include CarrierErrors
 
         EXCEPTIONS = {
+          DeadlineExceededError => { code: 'TIMEOUT_ERROR' },
           ::FreightKit::ExpiredCredentialsError => { code: 'INVALID_CREDENTIALS_ERROR' },
           ::FreightKit::HTTPError => { code: 'API_ERROR' },
           ::FreightKit::InvalidCredentialsError => { code: 'INVALID_CREDENTIALS_ERROR' },
@@ -38,7 +40,11 @@ module Transponder
           delivery_to: nil,
           service: nil
         )
-          result = carrier.create_pickup(delivery_from:, delivery_to:, dispatcher:, pickup_from:, pickup_to:, scac:, service:, shipment:)
+          # The carrier may book the pickup after the deadline, so the message says the result is unknown.
+          message = "Carrier did not confirm the pickup within #{DEADLINE.inspect}. Check with the carrier before dispatching again."
+          result = with_deadline(message) do
+            carrier.create_pickup(delivery_from:, delivery_to:, dispatcher:, pickup_from:, pickup_to:, scac:, service:, shipment:)
+          end
           return result if result.error.blank?
 
           raise result.error

@@ -130,6 +130,19 @@ RSpec.describe(Transponder::GraphQL::Queries::FindShipment) do
     it { expect { result }.to(raise_error(RuntimeError, 'Bug')) }
   end
 
+  context 'when the carrier does not answer before the deadline' do
+    let(:search) { -> { sleep(5) } }
+
+    before { stub_const('Transponder::GraphQL::CarrierDeadline::DEADLINE', 0.1.seconds) }
+
+    it do
+      expect(error).to(include('extensions' => { 'code' => 'TIMEOUT_ERROR' },
+                               'message' => 'Carrier did not return a shipment search within 0.1 seconds'))
+    end
+
+    it { expect(result.dig('data', 'findShipment')).to(be_nil) }
+  end
+
   context 'when the carrier finds the shipment' do
     let(:search) do
       candidate = self.candidate
