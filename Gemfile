@@ -6,7 +6,7 @@ gem 'hanami-router', '~> 3.0.0'
 gem 'hanami-validations', '~> 2.3.0'
 
 gem 'dry-types', '~> 1.9'
-gem 'puma', '~> 8.1'
+gem 'puma', '~> 8.2'
 gem 'rake'
 gem 'sentry-ruby', '~> 7.3'
 
