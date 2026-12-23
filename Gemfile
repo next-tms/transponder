@@ -16,7 +16,7 @@ gem 'graphql', '~> 2.6'
 gem 'active_utils', '~> 3.6'
 gem 'freight_kit', '~> 0.1.37'
 gem 'mimemagic', '~> 0.4.3'
-gem 'money', '~> 7.1.1'
+gem 'money', '~> 7.2.0'
 
 group :development, :test do
   gem 'dotenv'
